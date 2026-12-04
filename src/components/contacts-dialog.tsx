@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import vkIcon from "@/assets/vk-icon-pink.png";
 
 export const PHONE = "+79515475209";
 export const PHONE_LABEL = "+7 951 547-52-09";
@@ -87,7 +88,7 @@ export function ContactsDialog({ open, onClose }: ContactsDialogProps) {
             rel="noreferrer"
             className="flex items-center gap-4 rounded-[1.25rem] border border-border bg-secondary/60 px-5 py-4 transition-colors hover:border-primary hover:bg-secondary"
           >
-            <VkIcon />
+            <img src={vkIcon} alt="" width={22} height={22} className="shrink-0" />
             <span>
               <span className="block text-xs uppercase tracking-[0.2em] text-muted-foreground">ВКонтакте</span>
               <span className="mt-0.5 block font-display text-2xl leading-none">{VK_LABEL}</span>
@@ -108,19 +109,6 @@ function PhoneIcon() {
         d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z"
         stroke="currentColor"
         strokeWidth="1.5"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function VkIcon() {
-  return (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0 text-primary">
-      <path
-        d="M3.5 7.5c.4 3.6 2.6 7.4 6.4 9h1.6c.5 0 .7-.3.7-.8v-2.1c0-.7.2-1 .7-1.4.6-.6 1.2-1.2 1.6-1.9.3-.6.1-.9-.5-.9h-1.3c-.6 0-.8-.3-.6-.9.3-.9.6-1.7.6-2.4 0-.5-.3-.8-.9-.8H9.9c-.6 0-.9.3-.9.9v.6c0 .6-.3.9-.9.6-1.3-.6-2.3-2.4-2.5-3.5-.1-.5-.4-.7-.9-.7H3.7c-.4 0-.7.3-.7.7.2 1.6.5 3 .5 3Z"
-        stroke="currentColor"
-        strokeWidth="1.2"
         strokeLinejoin="round"
       />
     </svg>
