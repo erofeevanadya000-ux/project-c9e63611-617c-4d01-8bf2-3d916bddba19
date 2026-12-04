@@ -1,8 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
 import portrait from "@/assets/lyudmila-portrait.jpg";
-
-const PHONE = "+79515475209";
-const PHONE_LABEL = "+7 951 547-52-09";
+import {
+  ContactsDialog,
+  PHONE,
+  PHONE_LABEL,
+} from "@/components/contacts-dialog";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -34,7 +37,10 @@ const reviews = [
   { n: "Екатерина", t: "Помогла вернуться к рисованию после долгого перерыва. Бережно, без давления, очень точно." },
 ];
 
-function Index() {
+export function Index() {
+  const [contactsOpen, setContactsOpen] = useState(false);
+  const openContacts = () => setContactsOpen(true);
+
   return (
     <div className="min-h-screen">
       <header className="sticky top-0 z-20 border-b border-border/60 bg-background/80 backdrop-blur-md">
@@ -46,9 +52,13 @@ function Index() {
             <a href="#prices" className="hover:text-primary">Стоимость</a>
             <a href="#reviews" className="hover:text-primary">Отзывы</a>
           </nav>
-          <a href={`tel:${PHONE}`} className="shrink-0 rounded-full bg-primary px-5 py-2 text-sm font-medium text-primary-foreground hover:opacity-90">
+          <button
+            type="button"
+            onClick={openContacts}
+            className="shrink-0 rounded-full bg-primary px-5 py-2 text-sm font-medium text-primary-foreground hover:opacity-90"
+          >
             Записаться
-          </a>
+          </button>
         </div>
       </header>
 
@@ -63,9 +73,13 @@ function Index() {
               Личная, семейная и творческая сфера — в спокойном темпе и с уважением к вам.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href={`tel:${PHONE}`} className="rounded-full bg-primary px-7 py-3 font-medium text-primary-foreground hover:opacity-90">
+              <button
+                type="button"
+                onClick={openContacts}
+                className="rounded-full bg-primary px-7 py-3 font-medium text-primary-foreground hover:opacity-90"
+              >
                 Бесплатная консультация
-              </a>
+              </button>
               <a href="#prices" className="rounded-full border border-foreground/20 px-7 py-3 font-medium hover:border-primary hover:text-primary">
                 Стоимость
               </a>
@@ -102,9 +116,13 @@ function Index() {
               <h2 className="mt-2 font-display text-4xl text-accent-foreground">Первая консультация — бесплатно</h2>
               <p className="mt-2 text-accent-foreground/80">Познакомимся, обсудим ваш запрос и поймём, как я могу помочь.</p>
             </div>
-            <a href={`tel:${PHONE}`} className="shrink-0 rounded-full bg-primary px-7 py-3 font-medium text-primary-foreground hover:opacity-90">
+            <button
+              type="button"
+              onClick={openContacts}
+              className="shrink-0 rounded-full bg-primary px-7 py-3 font-medium text-primary-foreground hover:opacity-90"
+            >
               Записаться
-            </a>
+            </button>
           </div>
         </section>
 
@@ -127,9 +145,9 @@ function Index() {
             <p className="text-xs uppercase tracking-[0.3em] text-primary">Стоимость</p>
             <h2 className="mt-3 font-display text-4xl md:text-5xl">Прайс</h2>
             <div className="mt-10 grid gap-6 md:grid-cols-3">
-              <Price title="Первая консультация" price="0 ₽" note="Знакомство и запрос" />
-              <Price title="Одна консультация" price="2 700 ₽" note="Индивидуальная встреча" />
-              <Price title="Пакет из 3 консультаций" price="7 500 ₽" note="Выгода 600 ₽" featured />
+              <Price title="Первая консультация" price="0 ₽" note="Знакомство и запрос" onBook={openContacts} />
+              <Price title="Одна консультация" price="2 700 ₽" note="Индивидуальная встреча" onBook={openContacts} />
+              <Price title="Пакет из 3 консультаций" price="7 500 ₽" note="Выгода 600 ₽" featured onBook={openContacts} />
             </div>
           </div>
         </section>
@@ -155,22 +173,37 @@ function Index() {
           <a href={`tel:${PHONE}`} className="font-display text-2xl hover:text-primary">{PHONE_LABEL}</a>
         </div>
       </footer>
+
+      <ContactsDialog open={contactsOpen} onClose={() => setContactsOpen(false)} />
     </div>
   );
 }
 
-function Price({ title, price, note, featured }: { title: string; price: string; note: string; featured?: boolean }) {
+function Price({
+  title,
+  price,
+  note,
+  featured,
+  onBook,
+}: {
+  title: string;
+  price: string;
+  note: string;
+  featured?: boolean;
+  onBook: () => void;
+}) {
   return (
     <div className={`rounded-[1.75rem] p-8 ${featured ? "bg-primary text-primary-foreground" : "bg-card border border-border"}`}>
       <h3 className="font-display text-2xl">{title}</h3>
       <p className="mt-6 font-display text-5xl">{price}</p>
       <p className={`mt-3 text-sm ${featured ? "opacity-85" : "text-muted-foreground"}`}>{note}</p>
-      <a
-        href={`tel:${PHONE}`}
+      <button
+        type="button"
+        onClick={onBook}
         className={`mt-8 inline-block rounded-full px-6 py-2.5 text-sm font-medium ${featured ? "bg-primary-foreground text-primary" : "bg-primary text-primary-foreground"}`}
       >
         Записаться
-      </a>
+      </button>
     </div>
   );
 }
