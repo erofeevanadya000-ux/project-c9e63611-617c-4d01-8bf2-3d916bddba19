@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Images live as real files in src/assets (not Lovable CDN pointers): the site is deployed to Vercel, where /__l5e asset URLs don't resolve.
