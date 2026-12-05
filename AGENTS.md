@@ -30,3 +30,8 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Images live as real files in src/assets (not Lovable CDN pointers): the site is deployed to Vercel, where /__l5e asset URLs don't resolve.
+- Site content is stored in a singleton settings row; public SSR reads use a publishable-key server function, while edits require authenticated admin role checks and RLS.
+- Admin access is assigned explicitly in user_roles, never to the first signup or from editable metadata; keep /admin under the authenticated layout and omit public navigation to it.
+- Uploaded photos use private Storage with anonymous reads limited to the published photo; resolve short-lived browser-reachable signed URLs on reads. Bundled defaults remain real src/assets files for Vercel.
+
+- Username-only admin auth maps normalized handles to synthetic emails; public signup stays disabled, profiles store unique handles, and accounts/roles are provisioned only through trusted administrative operations.

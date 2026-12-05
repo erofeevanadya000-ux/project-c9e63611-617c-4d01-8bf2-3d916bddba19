@@ -5,13 +5,10 @@ import { ContactsDialog } from "@/components/contacts-dialog";
 import { Index } from "@/routes/index";
 
 describe("Запись: окошко с контактами", () => {
-  it("показывает телефон и ВКонтакте, когда окошко открыто", () => {
+  it("показывает ВКонтакте без телефонной записи, когда окошко открыто", () => {
     render(<ContactsDialog open onClose={() => {}} />);
 
-    expect(screen.getByRole("link", { name: /телефон/i })).toHaveAttribute(
-      "href",
-      "tel:+79515475209",
-    );
+    expect(screen.queryByRole("link", { name: /телефон/i })).toBeNull();
     expect(screen.getByRole("link", { name: /вконтакте/i })).toHaveAttribute(
       "href",
       "https://m.vk.ru/liudmilaexp",
@@ -30,17 +27,21 @@ describe("Запись: окошко с контактами", () => {
 
     expect(screen.queryByRole("dialog")).toBeNull();
 
-    fireEvent.click(screen.getAllByRole("button", { name: "Записаться" })[0]!);
+    const button = screen.getAllByRole("button", { name: "Записаться" })[0];
+    if (!button) throw new Error("Нет кнопки записи");
+    fireEvent.click(button);
 
     const dialog = screen.getByRole("dialog");
-    expect(dialog).toHaveTextContent("+7 951 547-52-09");
+    expect(dialog.querySelector('a[href^="tel:"]')).toBeNull();
     expect(dialog).toHaveTextContent("vk.ru/liudmilaexp");
   });
 
   it("закрывается по Escape", () => {
     render(<Index />);
 
-    fireEvent.click(screen.getAllByRole("button", { name: "Записаться" })[0]!);
+    const button = screen.getAllByRole("button", { name: "Записаться" })[0];
+    if (!button) throw new Error("Нет кнопки записи");
+    fireEvent.click(button);
     expect(screen.getByRole("dialog")).toBeInTheDocument();
 
     fireEvent.keyDown(document, { key: "Escape" });

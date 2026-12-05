@@ -161,3 +161,6 @@
   }
   html { scroll-behavior: smooth; }
 }
+
+:root { --google-background: oklch(1 0 0); --google-border: oklch(0.565 0.004 120); --google-text: oklch(0.24 0 0); }
+.google-auth { background: var(--google-background); color: var(--google-text); border-color: var(--google-border); }

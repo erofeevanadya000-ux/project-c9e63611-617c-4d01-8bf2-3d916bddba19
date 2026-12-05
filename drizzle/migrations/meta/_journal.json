@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796502041119,
+      "tag": "0000_site_settings_admin",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796502212388,
+      "tag": "0001_admin_username_profile",
+      "breakpoints": true
+    }
+  ]
+}
