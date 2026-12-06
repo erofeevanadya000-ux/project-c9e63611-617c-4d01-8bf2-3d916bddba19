@@ -89,9 +89,7 @@ export function Index({ content = defaultSettings }: { content?: SiteContent }) 
               >
                 Бесплатная консультация
               </Button>
-              <a href="#prices" className="rounded-full border border-foreground/20 px-7 py-3 font-medium hover:border-primary hover:text-primary">
-                Стоимость
-              </a>
+            
             </div>
           </div>
           <div className="relative mx-auto w-full max-w-md">
