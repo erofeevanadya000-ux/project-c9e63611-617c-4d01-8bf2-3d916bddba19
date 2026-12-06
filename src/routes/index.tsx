@@ -1,4 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { LockKeyhole } from "lucide-react";
 import { useState } from "react";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
@@ -179,6 +180,9 @@ export function Index({ content = defaultSettings }: { content?: SiteContent }) 
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 py-10 md:flex-row">
           <span className="font-script text-3xl">Людмила Кукушкина</span>
           {content.phone && <a href={`tel:${content.phone.replace(/[^+0-9]/g, "")}`} className="font-display text-2xl hover:text-primary">{content.phone}</a>}
+          <Button variant="ghost" size="sm" asChild>
+            <Link to="/auth"><LockKeyhole size={16} />Вход администратора</Link>
+          </Button>
         </div>
       </footer>
 

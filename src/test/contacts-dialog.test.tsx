@@ -1,5 +1,12 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import type { ComponentProps } from "react";
+
+// The isolated page tests do not mount a router; keep links navigable here.
+vi.mock("@tanstack/react-router", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@tanstack/react-router")>();
+  return { ...actual, Link: ({ to, ...props }: ComponentProps<"a"> & { to: string }) => <a href={to} {...props} /> };
+});
 
 import { ContactsDialog } from "@/components/contacts-dialog";
 import { Index } from "@/routes/index";
