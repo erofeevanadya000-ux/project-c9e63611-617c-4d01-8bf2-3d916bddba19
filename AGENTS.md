@@ -35,3 +35,4 @@ use the editor.
 - Uploaded photos use private Storage with anonymous reads limited to the published photo; resolve short-lived browser-reachable signed URLs on reads. Bundled defaults remain real src/assets files for Vercel.
 
 - Username-only admin auth maps normalized handles to synthetic emails; public signup stays disabled, profiles store unique handles, and accounts/roles are provisioned only through trusted administrative operations.
+- Test site-setting handler authorization with controlled role responses while retaining production auth middleware; this checks role denial and write failures independently of live credentials.
